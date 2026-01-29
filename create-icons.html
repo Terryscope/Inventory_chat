@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Generate PWA Icons</title>
+</head>
+<body>
+    <canvas id="canvas192" width="192" height="192" style="display:none;"></canvas>
+    <canvas id="canvas512" width="512" height="512" style="display:none;"></canvas>
+    <button onclick="generateIcons()">Generate Icons</button>
+    <div id="output"></div>
+    
+    <script>
+        function generateIcons() {
+            // 192x192 icon
+            const canvas192 = document.getElementById('canvas192');
+            const ctx192 = canvas192.getContext('2d');
+            drawIcon(ctx192, 192);
+            downloadCanvas(canvas192, 'icon-192.png');
+            
+            // 512x512 icon
+            const canvas512 = document.getElementById('canvas512');
+            const ctx512 = canvas512.getContext('2d');
+            drawIcon(ctx512, 512);
+            downloadCanvas(canvas512, 'icon-512.png');
+            
+            document.getElementById('output').innerHTML = 'Icons generated! Check your downloads.';
+        }
+        
+        function drawIcon(ctx, size) {
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#0a0e14');
+            gradient.addColorStop(1, '#0d1117');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Draw box icon
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = size * 0.06;
+            ctx.lineJoin = 'miter';
+            
+            const padding = size * 0.15;
+            const boxSize = size - (padding * 2);
+            
+            // Main box outline
+            ctx.strokeRect(padding, padding, boxSize, boxSize);
+            
+            // Box flap lines
+            ctx.beginPath();
+            ctx.moveTo(padding, padding + boxSize * 0.3);
+            ctx.lineTo(size - padding, padding + boxSize * 0.3);
+            ctx.stroke();
+            
+            // Add "W" letter
+            ctx.fillStyle = '#d4af37';
+            ctx.font = `bold ${size * 0.4}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('W', size / 2, size / 2 + size * 0.05);
+        }
+        
+        function downloadCanvas(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
